@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodrigo Silva - Personal Trainer | Transforme seu corpo em 90 dias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #ffffff;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, rgba(42,42,42,0.6) 100%), url('heroimg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 350px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .hero-cred {
+            font-size: 0.9rem;
+            color: #ff6b35;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            color: #000;
+            padding: 18px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff6b35;
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            padding: 80px 0;
+            background: #111111;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-photo {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .about-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .about-text {
+            flex: 1.2;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #ff6b35;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .about-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-text strong {
+            color: #ff6b35;
+        }
+
+        /* SERVICES SECTION */
+        .services {
+            padding: 80px 0;
+            background: #000000;
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #ff6b35;
+        }
+
+        .services-grid {
+            display: grid;
+            gap: 2rem;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #ff6b35, #ff8c42);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .service-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b35;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #ff6b35;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-card p {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-benefits {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 1.5rem;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-benefits li {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+            opacity: 0.9;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        .service-benefits li::before {
+            content: "✓";
+            color: #ff6b35;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .service-price {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* SOCIAL PROOF */
+        .social-proof {
+            padding: 60px 0;
+            background: #000000;
+            text-align: center;
+        }
+
+        .social-proof h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #ff6b35;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            padding: 0 20px;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .social-proof p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .transformation-grid {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+
+        .transformation-item {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .transformation-photo {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 0 auto 1rem;
+            display: block;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .transformation-text h4 {
+            color: #ff6b35;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .transformation-text p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        /* FINAL CTA */
+        .final-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            text-align: center;
+            color: #000;
+        }
+
+        .final-cta h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .cta-secondary {
+            background: #000 !important;
+            color: #fff;
+            padding: 14px 24px;
+            border: 1px solid #ff6b35;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0.5rem 1rem;
+            position: relative;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .cta-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .about-photo {
+                order: 1;
+                min-width: auto;
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .about-text {
+                order: 2;
+            }
+
+            .about-text h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                background-attachment: scroll;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content {
+                max-width: 300px;
+            }
+            
+            .services-grid {
+                max-width: 300px;
+            }
+            
+            .transformation-grid {
+                max-width: 280px;
+            }
+
+            .about-content {
+                gap: 1.5rem;
+            }
+
+            .about-text h2 {
+                font-size: 1.8rem;
+            }
+
+            .about-text p {
+                font-size: 1rem;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .social-proof h2 {
+                font-size: 1.6rem;
+                line-height: 1.3;
+                padding: 0 15px;
+                max-width: 100%;
+                word-break: break-word;
+            }
+
+            .social-proof p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .social-proof h2 {
+                font-size: 1.4rem;
+                line-height: 1.4;
+                padding: 0 20px;
+                word-break: break-word;
+                overflow-wrap: anywhere;
+            }
+
+            .social-proof p {
+                font-size: 0.9rem;
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .social-proof h2 {
+                font-size: 1.2rem;
+                line-height: 1.4;
+                padding: 0 25px;
+                word-break: break-word;
+                overflow-wrap: anywhere;
+                letter-spacing: -0.5px;
+            }
+
+            .social-proof p {
+                font-size: 0.85rem;
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Alcance seu objetivo com treino personalizado</h1>
+                <p class="hero-subtitle"><strong>Personal Trainer</strong><br>Rodrigo Nascimento Silva</p>
+                <p class="hero-cred">CREF: PR-043858 | 4+ anos transformando vidas</p>
+                <a href="#services" class="cta-primary">Escolher Meu Serviço</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-photo">
+                    <img src="fotosobre.jpg" alt="Rodrigo Silva - Personal Trainer" class="about-image">
+                </div>
+                <div class="about-text">
+                    <h2>Sobre Rodrigo Silva</h2>
+                    <p>Formado em Educação Física pela UEMG com mais de 4 anos de experiência transformando vidas através de treinos personalizados. Registrado no CREF PR-043858 e especializado em emagrecimento, hipertrofia e correção postural.</p>
+                    
+                    <p>Possui pós-graduação em Fisiologia e Personal Training, além de especializações pela MuscleContest Academy em musculação de alto desempenho e nutrição avançada.</p>
+                    
+                    <p><strong>Desenvolvo treinos 100% personalizados, adaptados à sua rotina e objetivos específicos, com acompanhamento completo para garantir seus resultados.</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Escolha Seu Serviço</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">📱</span>
+                    <h3>Consultoria Online</h3>
+                    <ul class="service-benefits">
+                        <li>Avaliação postural e funcional</li>
+                        <li>Aplicativo exclusivo com vídeos</li>
+                        <li>Suporte VIP via WhatsApp</li>
+                        <li>100% personalizado</li>
+                    </ul>
+                    <div class="service-price">A partir de R$ 95/mês</div>
+                    <a href="https://rodrigonsilva.com.br/" class="cta-secondary">Ver Detalhes</a>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-icon">💪</span>
+                    <h3>Personal Presencial</h3>
+                    <ul class="service-benefits">
+                        <li>Correção postural</li>
+                        <li>Motivação e acompanhamento direto</li>
+                        <li>Treino adaptado em tempo real</li>
+                        <li>Máximo aproveitamento do tempo</li>
+                    </ul>
+                    <div class="service-price">Consultar valores</div>
+                    <a href="https://wa.me/5537998296456?text=Oi!%20Vim%20do%20seu%20site%20e%20quero%20conhecer%20o%20servi%C3%A7o%20de%20personal%20trainer.%20Gostaria%20de%20saber%20sobre%20disponibilidade%20e%20pre%C3%A7os" class="cta-secondary">Ver Detalhes</a>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-icon">💆‍♂️</span>
+                    <h3>Liberação Miofascial e Ventosaterapia</h3>
+                    <ul class="service-benefits">
+                        <li>Alívio de dores musculares</li>
+                        <li>Melhora da mobilidade</li>
+                        <li>Prevenção de lesões</li>
+                        <li>Análise postural e funcional</li>
+                    </ul>
+                    <div class="service-price">Consultar valores</div>
+                    <a href="https://wa.me/5537998296456?text=Ol%C3%A1!%20Vi%20no%20seu%20site%20o%20servi%C3%A7o%20de%20libera%C3%A7%C3%A3o.%20Quero%20agendar%20uma%20sess%C3%A3o" class="cta-secondary">Ver Detalhes</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="social-proof">
+        <div class="container">
+            <h2>Resultados Comprovados</h2>
+            <p>Mais de 100+ transformações realizadas</p>
+            
+            <div class="transformation-item">
+                <img src="antesedepois.jpg" alt="Transformação - Antes e Depois" class="transformation-photo">
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="https://wa.me/5537998296456?text=Olá! Gostaria de ver mais resultados e transformações dos seus clientes." class="cta-secondary" style="background: #ff6b35 !important; color: #000 !important; display: inline-block;">Ver Mais Transformações</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Pronto para Sua Transformação?</h2>
+            <a href="https://wa.me/5537998296456?text=Olá! Tenho interesse nos seus serviços e gostaria de mais informações." class="cta-secondary">Começar Agora</a>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add loading animation
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
